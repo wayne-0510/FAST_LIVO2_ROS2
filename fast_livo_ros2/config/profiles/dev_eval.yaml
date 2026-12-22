@@ -1,0 +1,20 @@
+# Runtime profile overlay: development workstation & deterministic evaluation.
+# Apply on top of a sensor base YAML (e.g., config/avia.yaml or config/ntu_viral.yaml).
+/**/fast_livo:
+  ros__parameters:
+    num_threads: 1
+    local_map:
+      map_sliding_en: false
+    uav:
+      imu_rate_odom: false
+    publish:
+      pub_effect_point_en: false
+      pub_plane_en: false
+      path_max_poses: 0
+      path_stride: 1
+    qos:
+      input_qos: reliable
+      input_queue_depth: 1000
+      queue_warn_size: 2000
+    frames:
+      frame_prefix: ""

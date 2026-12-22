@@ -1,0 +1,43 @@
+/* 
+This file is part of FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry.
+
+Developer: Chunran Zheng <zhengcr@connect.hku.hk>
+
+For commercial use, please contact me at <zhengcr@connect.hku.hk> or
+Prof. Fu Zhang at <fuzhang@hku.hk>.
+
+This file is subject to the terms and conditions outlined in the 'LICENSE' file,
+which is included as part of this source code package.
+*/
+
+#include "feature.h"
+#include "frame.h"
+#include "visual_point.h"
+#include <algorithm>
+#include <stdexcept>
+
+Frame::Frame(int id, fast_livo::CameraModel *cam, const cv::Mat &img)
+    : id_(id), 
+      cam_(cam)
+{
+  initFrame(img);
+}
+
+Frame::~Frame()
+{
+  std::for_each(fts_.begin(), fts_.end(), [&](Feature *i) { delete i; });
+}
+
+void Frame::initFrame(const cv::Mat &img)
+{
+  if (img.empty()) { throw std::runtime_error("Frame: provided image is empty"); }
+
+  if (img.cols != cam_->width() || img.rows != cam_->height())
+  {
+    throw std::runtime_error("Frame: provided image has not the same size as the camera model");
+  }
+
+  if (img.type() != CV_8UC1) { throw std::runtime_error("Frame: provided image is not grayscale"); }
+
+  img_ = img;
+}

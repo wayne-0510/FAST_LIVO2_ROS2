@@ -1,0 +1,25 @@
+# Runtime profile overlay: Jetson Orin Nano 8 GB (JetPack 7) companion starting template.
+# IMPORTANT: local_map.map_sliding_en=true only prunes the LIO voxel map
+#       via clearMemOutOfMap(); the visual map is never pruned, so memory still grows on long
+#       missions.
+#       Pass frame_prefix:=uav1/ (or ugv1/) at launch for multi-vehicle deployments.
+/**/fast_livo:
+  ros__parameters:
+    num_threads: 4
+    local_map:
+      map_sliding_en: true
+      half_map_size: 100
+      sliding_thresh: 8.0
+    uav:
+      imu_rate_odom: true
+    publish:
+      pub_effect_point_en: false
+      pub_plane_en: false
+      path_max_poses: 2000
+      path_stride: 1
+    qos:
+      input_qos: sensor_data
+      input_queue_depth: 200
+      queue_warn_size: 500
+    frames:
+      frame_prefix: ""

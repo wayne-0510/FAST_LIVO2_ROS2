@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  jazzy:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update
+          rosdep install --from-paths fast_livo_core fast_livo_ros2 --ignore-src -y --skip-keys livox_ros_driver2
+          apt-get install -y --no-install-recommends python3-yaml
+      - name: Build
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths third_party/livox_ros_driver2 .
+      - name: Test
+        run: |
+          source install/setup.bash
+          ctest --test-dir build/fast_livo_core --output-on-failure
+          ctest --test-dir build/fast_livo_ros2 --output-on-failure
+          python3 tools/test_convert_config.py
+      - name: Core has no ROS headers
+        run: |
+          ! grep -rnE '#include *[<"](ros|rclcpp|sensor_msgs|nav_msgs|geometry_msgs|cv_bridge|tf2?(_ros)?)/' \
+            fast_livo_core/include fast_livo_core/src

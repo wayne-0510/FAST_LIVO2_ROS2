@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>fast_livo_core</name>
+  <version>0.1.0</version>
+  <description>ROS-agnostic FAST-LIVO2 estimator core (LiDAR-inertial-visual odometry).</description>
+  <maintainer email="328484188+wayne-0510@users.noreply.github.com">wayne-0510</maintainer>
+  <license>GPL-2.0-only</license>
+
+  <buildtool_depend>cmake</buildtool_depend>
+  <depend>eigen</depend>
+  <depend>libpcl-all-dev</depend>
+  <depend>libopencv-dev</depend>
+  <test_depend>gtest</test_depend>
+
+  <export>
+    <build_type>cmake</build_type>
+  </export>
+</package>

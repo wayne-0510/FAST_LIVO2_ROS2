@@ -1,0 +1,13 @@
+build*/
+install*/
+log/
+output/
+*.bag
+*.mcap
+*.db3
+*.pcd
+__pycache__/
+.venv/
+# local-only notes and agent settings
+CLAUDE.local.md
+.claude/

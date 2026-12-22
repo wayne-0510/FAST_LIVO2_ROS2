@@ -1,0 +1,5 @@
+* text=auto
+*.sh text eol=lf
+fast_livo_core/test/data/*.txt linguist-generated
+regression/reference/** linguist-generated
+**/third_party/** linguist-vendored

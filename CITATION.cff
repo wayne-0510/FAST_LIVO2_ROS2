@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the FAST-LIVO2 paper when using this software."
+title: fast_livo2_ros2
+abstract: Unofficial ROS 2 Jazzy port of FAST-LIVO2 with a ROS-agnostic estimator core.
+type: software
+license: GPL-2.0-only
+authors:
+  - name: fast_livo2_ros2 contributors
+preferred-citation:
+  type: article
+  title: "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry"
+  authors:
+    - {family-names: Zheng, given-names: Chunran}
+    - {family-names: Xu, given-names: Wei}
+    - {family-names: Zou, given-names: Zuhao}
+    - {family-names: Hua, given-names: Tong}
+    - {family-names: Yuan, given-names: Chongjian}
+    - {family-names: He, given-names: Dongjiao}
+    - {family-names: Zhou, given-names: Bingyang}
+    - {family-names: Liu, given-names: Zheng}
+    - {family-names: Lin, given-names: Jiarong}
+    - {family-names: Zhu, given-names: Fangcheng}
+    - {family-names: Ren, given-names: Yunfan}
+    - {family-names: Wang, given-names: Rong}
+    - {family-names: Meng, given-names: Fanle}
+    - {family-names: Zhang, given-names: Fu}
+  journal: "arXiv preprint arXiv:2408.14035"
+  year: 2024
+  url: "https://arxiv.org/abs/2408.14035"
