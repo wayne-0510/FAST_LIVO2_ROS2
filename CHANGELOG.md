@@ -22,6 +22,7 @@ Compared with upstream FAST-LIVO2:
 - Lens distortion is applied when any coefficient is non-zero, not only the first one.
 
 ### Fixed
+- `VisionGolden` test tolerance on aarch64, where rounding differs from the x86_64 reference data.
 - Fisheye projection of points on the optical axis.
 - Multi-threaded runs are reproducible: the photometric error is summed in a fixed order.
 - Out-of-bounds image reads and uninitialized patch means inherited from upstream.

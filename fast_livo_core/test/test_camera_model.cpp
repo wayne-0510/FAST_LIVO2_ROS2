@@ -9,6 +9,7 @@
 #include <fstream>
 #include <gtest/gtest.h>
 #include <iostream>
+#include <limits>
 #include <opencv2/calib3d.hpp>
 #include <random>
 #include <string>
@@ -58,6 +59,11 @@ TEST(ImageSampling, VisionGolden)
   std::string type, us, vs, refs;
   int k = 0, count = 0;
   float max_i = 0.0f, max_s = 0.0f;
+  // The data comes from x86_64 without FMA; other targets round differently. Allow a few float steps at
+  // the largest intermediate value: 255 for interpolation, the gradient matrix trace (255^2) for the score.
+  constexpr float kEps = std::numeric_limits<float>::epsilon();
+  constexpr float tol_i = 8.0f * kEps * 255.0f;
+  constexpr float tol_s = 8.0f * kEps * 255.0f * 255.0f;
   while (in >> type >> k >> us >> vs >> refs)
   {
     const float u = std::strtof(us.c_str(), nullptr);
@@ -68,7 +74,7 @@ TEST(ImageSampling, VisionGolden)
                            : shiTomasiScore(img[k], static_cast<int>(u), static_cast<int>(v));
     float &max_diff = is_i ? max_i : max_s;
     max_diff = std::max(max_diff, std::abs(out - ref));
-    EXPECT_NEAR(out, ref, 1e-3) << type << ' ' << k << ' ' << u << ' ' << v;
+    EXPECT_NEAR(out, ref, is_i ? tol_i : tol_s) << type << ' ' << k << ' ' << u << ' ' << v;
     ++count;
   }
   EXPECT_EQ(count, 3112);

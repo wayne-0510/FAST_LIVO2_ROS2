@@ -123,8 +123,8 @@ Offline, full sequences, 4 threads, 10 Hz LiDAR. Jetson Orin Nano 8 GB in 25 W m
 
 | Sequence | Mean per frame | p95 | Frames over 100 ms | Peak memory |
 |---|---|---|---|---|
-| `Retail_Street` (135 s) | 57.5 ms | 68.1 ms | 0% | 749 MB |
-| `eee_01` (399 s) | 55.0 ms | 75.3 ms | 0.3% | 2692 MB |
+| `Retail_Street` (135 s) | 56.5 ms | 67.3 ms | 0.1% | 735 MB |
+| `eee_01` (399 s) | 54.2 ms | 74.1 ms | 0.4% | 2697 MB |
 
 ## Known limitations
 

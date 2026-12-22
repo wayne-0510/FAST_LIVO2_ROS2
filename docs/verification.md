@@ -43,7 +43,9 @@ Checked with [`regression/run.sh`](../regression/run.sh):
 - On x86_64, both sequences match `regression/reference/` bit for bit, with 1 and 4 threads.
 - `-O2` and `-O3 -march=nehalem` give the same result.
 - On aarch64, results are also independent of the thread count, but differ from x86_64 by up to 5.1 cm
-  (`retail`) and 9.3 cm (`eee01`). The ATE is 2.77 cm on both.
+  (`retail`) and 9.2 cm (`eee01`). The `eee01` ATE is 2.79 cm, against 2.77 cm on x86_64.
+- The `companion_orin` profile prunes the LiDAR map, so its trajectory differs slightly from the base config.
+  On Jetson its `eee01` ATE is 2.77 cm.
 
 Unit tests compare the SE(3) type with upstream's Sophus and the camera models with upstream's camera library.
 AddressSanitizer reports no errors in the unit tests or on the first 30% of both sequences.
@@ -52,7 +54,7 @@ AddressSanitizer reports no errors in the unit tests or on the first 30% of both
 
 - The live node with physical sensors.
 - A fisheye camera on real data. Only the camera model itself is tested.
-- Jetson in 15 W mode and over long runs. The camera model rewrite has not been run on Jetson either.
+- Jetson in 15 W mode and over long runs.
 - Live playback at double speed was identical in 18 of 20 runs. The other two (`eee01`) lost no messages but
   differed by up to 7.3 cm, starting at the first pose. The likely cause is a different arrival order at startup,
   but this was not confirmed, and the test has not been repeated since the threading fixes.
