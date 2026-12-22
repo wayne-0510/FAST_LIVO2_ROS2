@@ -1,4 +1,4 @@
-# fast_livo2_ros2
+# FAST_LIVO2_ROS2
 
 ROS 2 Jazzy port of [FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2), a direct
 LiDAR-inertial-visual odometry and mapping system. The estimator lives in a ROS-agnostic C++
@@ -34,8 +34,8 @@ library, with thin ROS adapters on top.
 ## Build
 
 ```bash
-git clone https://github.com/wayne-0510/fast_livo2_ros2.git
-cd fast_livo2_ros2
+git clone https://github.com/wayne-0510/FAST_LIVO2_ROS2.git
+cd FAST_LIVO2_ROS2
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths fast_livo_core fast_livo_ros2 --ignore-src -y --skip-keys livox_ros_driver2
 colcon build --base-paths third_party/livox_ros_driver2 . --symlink-install

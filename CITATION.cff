@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite the FAST-LIVO2 paper when using this software."
-title: fast_livo2_ros2
+title: FAST_LIVO2_ROS2
 abstract: Unofficial ROS 2 Jazzy port of FAST-LIVO2 with a ROS-agnostic estimator core.
 type: software
 license: GPL-2.0-only
 authors:
-  - name: fast_livo2_ros2 contributors
+  - name: FAST_LIVO2_ROS2 contributors
 preferred-citation:
   type: article
   title: "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry"

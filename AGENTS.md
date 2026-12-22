@@ -1,4 +1,4 @@
-# fast_livo2_ros2
+# FAST_LIVO2_ROS2
 
 ROS 2 Jazzy port of FAST-LIVO2 (hku-mars/FAST-LIVO2 @ 0d2c034, GPL-2.0) with a ROS-agnostic estimator core.
 
