@@ -9,6 +9,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - ROS 2 Jazzy component node, launch files, RViz config and layered parameter profiles.
 - Deterministic offline runner for rosbag2 files.
 - Bit-exact trajectory regression check in `regression/`.
+- LiDAR-inertial config for the Livox Mid-360S (`mid360s.yaml`).
 - Tools for bag and config conversion, trajectory comparison, ATE and performance studies.
 
 ### Changed
