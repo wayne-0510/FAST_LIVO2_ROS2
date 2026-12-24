@@ -11,7 +11,7 @@ which is included as part of this source code package.
 */
 // Modified for FAST_LIVO2_ROS2, December 2026. Based on src/LIVMapper.cpp and include/LIVMapper.h of FAST-LIVO2 @ 0d2c034:
 // estimator separated from the ROS node.
-
+// estimator separated from the ROS node, VIO no longer waits for the next scan.
 #include "fast_livo/core/estimator.h"
 
 #include "common_lib.h"
@@ -336,7 +336,9 @@ struct Estimator::Impl
 
   bool sync_packages(LidarMeasureGroup &meas)
   {
-    if (lid_raw_data_buffer.empty() && config.common.lidar_en) return false;
+    // The VIO half of a frame needs no new scan. Waiting for one would delay the next pose by the whole VIO time.
+    const bool vio_pending = slam_mode == LIVO && meas.lio_vio_flg == LIO;
+    if (lid_raw_data_buffer.empty() && config.common.lidar_en && !vio_pending) return false;
     if (img_buffer.empty() && config.common.img_en) return false;
     if (imu_buffer.empty() && config.imu.imu_en) return false;
 

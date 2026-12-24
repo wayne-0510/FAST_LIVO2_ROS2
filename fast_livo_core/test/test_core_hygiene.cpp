@@ -458,6 +458,19 @@ std::vector<StepResult> feedPreprocessedSequence(Preprocess &pp, Estimator &est)
   return results;
 }
 
+TEST(CoreHygieneTest, VioDoesNotWaitForNextScan)
+{
+  const Config cfg = makeSyntheticLivoConfig();
+  Preprocess pp(cfg.preprocess);
+  Estimator est(cfg, std::make_shared<RecordingLogger>(LogLevel::Error));
+  const std::vector<StepResult> r = feedPreprocessedSequence(pp, est);
+
+  // Nothing arrives after the last image, so its VIO update has to follow the LIO update directly.
+  ASSERT_GE(r.size(), 2u);
+  EXPECT_EQ(r[r.size() - 2].stage, Stage::Lio);
+  EXPECT_EQ(r.back().stage, Stage::Vio);
+}
+
 TEST(CoreHygieneTest, MultiInstanceCoreDeterminism)
 {
   Config cfg1 = makeSyntheticLivoConfig();
