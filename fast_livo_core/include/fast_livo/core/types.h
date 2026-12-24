@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 // fast_livo_core: ROS-agnostic data types exchanged between the estimator and its adapters.
 // See docs/architecture.md. No ROS header may be included from fast_livo_core.
 #pragma once

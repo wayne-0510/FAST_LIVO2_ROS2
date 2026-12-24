@@ -4,8 +4,10 @@
   <name>livox_ros_driver2</name>
   <version>1.0.0</version>
   <description>Message-only stub matching Livox-SDK/livox_ros_driver2 CustomMsg/CustomPoint wire format (RIHS01-compatible) for offline/self-contained ROS 2 builds.</description>
-  <maintainer email="todo@example.com">TODO</maintainer>
+  <maintainer email="328484188+wayne-0510@users.noreply.github.com">wayne-0510</maintainer>
   <license>MIT</license>
+  <url type="website">https://github.com/Livox-SDK/livox_ros_driver2</url>
+  <author>Livox (message definitions)</author>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
   <buildtool_depend>rosidl_default_generators</buildtool_depend>

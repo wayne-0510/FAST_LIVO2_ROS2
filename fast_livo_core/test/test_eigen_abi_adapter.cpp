@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 #include "test_eigen_abi_adapter.h"
 
 namespace fast_livo::test_abi

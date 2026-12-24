@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Convert a ROS 1 bag (Noetic) into an uncompressed ROS 2 Jazzy MCAP bag (metadata v9).
 
-  ../FAST-LIVO2/tools/.venv/bin/python tools/bag/ros1_to_ros2.py IN.bag OUT_DIR
+  python3 tools/bag/ros1_to_ros2.py IN.bag OUT_DIR
       [--seq retail|eee01] [--topics /t1 /t2 ...] [--start S] [--duration S]
 
 * livox_ros_driver/msg/CustomMsg is renamed to livox_ros_driver2/msg/CustomMsg
@@ -22,7 +23,7 @@ from rosbags.rosbag1 import Reader
 from rosbags.rosbag2 import StoragePlugin, Writer
 from rosbags.typesys import Stores, get_types_from_msg, get_typestore
 
-# Exact livox_ros_driver2 definitions from ../FAST-LIVO2/tools/bag/ros2_to_ros1.py:30-48
+# Exact livox_ros_driver2 definitions (github.com/Livox-SDK/livox_ros_driver2, msg/)
 DRIVER2_MSGS = {
     "livox_ros_driver2/msg/CustomPoint": """
 uint32 offset_time

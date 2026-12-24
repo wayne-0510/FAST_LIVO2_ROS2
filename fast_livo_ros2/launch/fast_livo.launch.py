@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-only
 """Launch file for fast_livo_ros2::LivoNode (standalone single-threaded container by default)."""
 
 import os

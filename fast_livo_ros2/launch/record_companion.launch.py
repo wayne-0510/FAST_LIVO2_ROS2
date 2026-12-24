@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-only
 """Standalone companion MCAP bag recorder (isolated OS process, 8 GB RAM safe).
 
 Never co-locate inside the LivoNode component_container: keeps disk I/O and

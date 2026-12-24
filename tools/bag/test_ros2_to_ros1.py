@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Synthetic unit/smoke test for tools/bag/ros2_to_ros1.py.
 
 Symmetric to tools/bag/test_ros1_to_ros2.py; runs in a TemporaryDirectory().

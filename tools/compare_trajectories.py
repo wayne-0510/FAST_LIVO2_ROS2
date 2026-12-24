@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Equivalence check between trajectories.
 
 Poses are matched by timestamp (no alignment). Input: TUM-like text `t x y z qx qy qz qw`.

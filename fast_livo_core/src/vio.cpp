@@ -9,6 +9,8 @@ Prof. Fu Zhang at <fuzhang@hku.hk>.
 This file is subject to the terms and conditions outlined in the 'LICENSE' file,
 which is included as part of this source code package.
 */
+// Modified for FAST_LIVO2_ROS2, December 2026. Based on src/vio.cpp of FAST-LIVO2 @ 0d2c034:
+// ROS and vikit removed, invalid memory reads fixed, reproducible parallel sums.
 
 #include "vio.h"
 #include "../camera_factory.h"

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Compute Absolute Trajectory Error (ATE RMSE) with Umeyama SE(3) alignment (no scale).
 
 Method:

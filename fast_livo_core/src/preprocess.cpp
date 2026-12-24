@@ -1,3 +1,17 @@
+/*
+This file is part of FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry.
+
+Developer: Chunran Zheng <zhengcr@connect.hku.hk>
+
+For commercial use, please contact me at <zhengcr@connect.hku.hk> or
+Prof. Fu Zhang at <fuzhang@hku.hk>.
+
+This file is subject to the terms and conditions outlined in the 'LICENSE' file,
+which is included as part of this source code package.
+*/
+// Modified for FAST_LIVO2_ROS2, December 2026. Based on src/preprocess.cpp of FAST-LIVO2 @ 0d2c034:
+// ROS removed, new interface; the computations are unchanged.
+
 // fast_livo_core: ROS-agnostic LiDAR preprocessing implementation.
 // Numerically frozen verbatim port of upstream FAST-LIVO2 src/preprocess.cpp @ 0d2c034.
 // No ROS headers and no common_lib.h may be included here.

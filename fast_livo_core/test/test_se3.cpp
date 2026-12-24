@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 #include "se3.h"
 
 #include <gtest/gtest.h>

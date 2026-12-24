@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 // fast_livo_core: one plain struct for every upstream parameter.
 // Filled by the ROS 2 node (declare_parameter), the ROS 1 wrapper (rosparam) or the offline
 // runner (YAML). Field names follow the upstream YAML keys so configs map 1:1:

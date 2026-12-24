@@ -1,11 +1,15 @@
 # FAST_LIVO2_ROS2
 
+[![CI](https://github.com/wayne-0510/FAST_LIVO2_ROS2/actions/workflows/ci.yml/badge.svg)](https://github.com/wayne-0510/FAST_LIVO2_ROS2/actions/workflows/ci.yml)
+[![License: GPL-2.0](https://img.shields.io/badge/license-GPL--2.0-blue.svg)](LICENSE)
+[![ROS 2 Jazzy](https://img.shields.io/badge/ROS%202-Jazzy-22314e.svg)](https://docs.ros.org/en/jazzy/)
+
 ROS 2 Jazzy port of [FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2), a direct
 LiDAR-inertial-visual odometry and mapping system. The estimator lives in a ROS-agnostic C++
 library, with thin ROS adapters on top.
 
 > This is an unofficial port and is not affiliated with the original authors. If you use it in
-> academic work, please cite the [FAST-LIVO2 papers](#citation).
+> academic work, please cite the [FAST-LIVO2 paper](#citation).
 
 ## Highlights
 
@@ -154,7 +158,8 @@ Offline, full sequences, 4 threads, 10 Hz LiDAR. Jetson Orin Nano 8 GB in 25 W m
 ## License
 
 Released under GPL-2.0, inherited from FAST-LIVO2; see [LICENSE](LICENSE). The upstream authors ask that
-commercial users contact them about alternative licensing. Bundled third-party code keeps its own
+commercial users contact Chunran Zheng <zhengcr@connect.hku.hk> and Prof. Fu Zhang <fuzhang@hku.hk> about an
+alternative license. Files taken from FAST-LIVO2 keep the original notice and say what was changed. Bundled third-party code keeps its own
 license; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Acknowledgements

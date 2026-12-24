@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Controlled paired/randomized performance study harness for fast_livo_offline.
 
 Implements Stage 2A/2B measurement protocol:

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Valgrind/Callgrind instruction-count auxiliary measurement for Estimator::step.
 
 Measures inclusive Ir (instruction reads) of fast_livo::Estimator::step and its

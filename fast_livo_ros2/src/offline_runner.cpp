@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 #include "fast_livo/core/config.h"
 #include "fast_livo/core/estimator.h"
 #include "fast_livo/core/logger.h"

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Convert a ROS 2 bag recorded on the rig (Jazzy, mcap or sqlite3) into a ROS 1 bag for
 FAST-LIVO2 / FAST-Calib (Noetic).
 
-  ../FAST-LIVO2/tools/.venv/bin/python3 tools/bag/ros2_to_ros1.py IN_BAG_DIR OUT.bag
+  python3 tools/bag/ros2_to_ros1.py IN_BAG_DIR OUT.bag
       [--topics /livox/lidar ...] [--time header|log] [--start S] [--duration S]
 
 * livox_ros_driver2/msg/CustomMsg is renamed to livox_ros_driver/CustomMsg (field-identical);

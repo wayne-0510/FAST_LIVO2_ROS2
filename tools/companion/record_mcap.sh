@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Standalone companion MCAP bag recorder (isolated OS process, 8 GB RAM safe).
 # Usage:
 #   tools/companion/record_mcap.sh [--output-dir DIR] [--prefix NAME] [--namespace NS]
@@ -40,7 +41,7 @@ while [[ $# -gt 0 ]]; do
     --max-bag-size-bytes) MAX_BAG_SIZE_BYTES="$2"; shift 2 ;;
     --max-cache-size-bytes) MAX_CACHE_SIZE_BYTES="$2"; shift 2 ;;
     -h|--help)
-      sed -n '2,8p' "$0"
+      sed -n '3,9p' "$0"
       exit 0
       ;;
     *)

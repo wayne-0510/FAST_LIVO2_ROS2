@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-only
 """Preset launch file for Livox Avia / retail dataset."""
 
 from launch import LaunchDescription

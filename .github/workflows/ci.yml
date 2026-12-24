@@ -27,7 +27,7 @@ jobs:
           apt-get update
           rosdep update
           rosdep install --from-paths fast_livo_core fast_livo_ros2 --ignore-src -y --skip-keys livox_ros_driver2
-          apt-get install -y --no-install-recommends python3-yaml
+          apt-get install -y --no-install-recommends python3-yaml python3-venv
       - name: Build
         run: |
           source /opt/ros/jazzy/setup.bash
@@ -38,6 +38,12 @@ jobs:
           ctest --test-dir build/fast_livo_core --output-on-failure
           ctest --test-dir build/fast_livo_ros2 --output-on-failure
           python3 tools/test_convert_config.py
+      - name: Test the bag converters
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install rosbags==0.11.11 numpy
+          /tmp/venv/bin/python tools/bag/test_ros1_to_ros2.py
+          /tmp/venv/bin/python tools/bag/test_ros2_to_ros1.py
       - name: Core has no ROS headers
         run: |
           ! grep -rnE '#include *[<"](ros|rclcpp|sensor_msgs|nav_msgs|geometry_msgs|cv_bridge|tf2?(_ros)?)/' \

@@ -9,6 +9,8 @@ Prof. Fu Zhang at <fuzhang@hku.hk>.
 This file is subject to the terms and conditions outlined in the 'LICENSE' file,
 which is included as part of this source code package.
 */
+// Modified for FAST_LIVO2_ROS2, December 2026. Based on include/vio.h of FAST-LIVO2 @ 0d2c034:
+// ROS and vikit removed, members initialised, per-instance state.
 
 #ifndef VIO_H_
 #define VIO_H_

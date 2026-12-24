@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 // fast_livo_core: the ROS-agnostic FAST-LIVO2 estimator.
 //
 // Threading contract: an Estimator is NOT thread-safe. One thread owns it, feeds inputs in

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 // fast_livo_core: logging seam so the core never calls ROS_INFO / RCLCPP_INFO.
 #pragma once
 

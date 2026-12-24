@@ -7,6 +7,7 @@
 | Core unit tests | `ctest --test-dir build/fast_livo_core --output-on-failure` | yes |
 | ROS 2 tests | `ctest --test-dir build/fast_livo_ros2 --output-on-failure` | yes |
 | Config converter | `python3 tools/test_convert_config.py` | yes |
+| Bag converters | `python3 tools/bag/test_ros1_to_ros2.py`, `python3 tools/bag/test_ros2_to_ros1.py` (need `rosbags`, `numpy`) | yes |
 | Trajectory regression | `regression/run.sh` | no, needs datasets |
 
 Source `install/setup.bash` before the ROS 2 tests and the regression check.

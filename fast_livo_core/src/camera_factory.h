@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 // Internal (PRIVATE) camera factory.
 #pragma once
 

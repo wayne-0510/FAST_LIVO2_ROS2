@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Slice the prefix of a ROS 2 MCAP bag and verify byte-for-byte fidelity.
 
 Records source metadata, time range, per-topic counts, and SHA-256 hashes in

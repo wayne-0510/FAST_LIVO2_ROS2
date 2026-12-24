@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Unit tests for tools/convert_config.py covering 4 upstream configs and strict ROS 2 types."""
 
 import subprocess

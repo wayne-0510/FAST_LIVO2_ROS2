@@ -9,6 +9,8 @@ Prof. Fu Zhang at <fuzhang@hku.hk>.
 This file is subject to the terms and conditions outlined in the 'LICENSE' file,
 which is included as part of this source code package.
 */
+// Modified for FAST_LIVO2_ROS2, December 2026. Based on include/feature.h of FAST-LIVO2 @ 0d2c034:
+// commented-out ROS logging removed.
 
 #ifndef LIVO_FEATURE_H_
 #define LIVO_FEATURE_H_

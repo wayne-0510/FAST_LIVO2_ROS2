@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-only
 """Preset launch file for NTU VIRAL / eee01 dataset."""
 
 from launch import LaunchDescription

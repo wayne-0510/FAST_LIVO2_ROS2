@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 #include "fast_livo_ros2/livo_node.hpp"
 #include "fast_livo_ros2/msg_conversions.hpp"
 

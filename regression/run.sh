@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Replays the reference sequences offline and compares the trajectories bit for bit.
 # Source install/setup.bash first. Usage: regression/run.sh [retail] [eee01]
 #

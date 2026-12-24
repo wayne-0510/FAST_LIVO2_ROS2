@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #ifndef SOPHUS_USE_BASIC_LOGGING
 #define SOPHUS_USE_BASIC_LOGGING

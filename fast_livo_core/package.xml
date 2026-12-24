@@ -6,6 +6,10 @@
   <description>ROS-agnostic FAST-LIVO2 estimator core (LiDAR-inertial-visual odometry).</description>
   <maintainer email="328484188+wayne-0510@users.noreply.github.com">wayne-0510</maintainer>
   <license>GPL-2.0-only</license>
+  <url type="repository">https://github.com/wayne-0510/FAST_LIVO2_ROS2</url>
+  <url type="bugtracker">https://github.com/wayne-0510/FAST_LIVO2_ROS2/issues</url>
+  <author email="zhengcr@connect.hku.hk">Chunran Zheng (original FAST-LIVO2)</author>
+  <author>wayne-0510 (ROS 2 port)</author>
 
   <buildtool_depend>cmake</buildtool_depend>
   <depend>eigen</depend>
