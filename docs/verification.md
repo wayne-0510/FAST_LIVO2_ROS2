@@ -60,14 +60,13 @@ and stores them as visual points. With the option on:
 | `eee01`, ATE | 2.77 cm | 2.79 cm |
 | `retail` (LiDAR faces forward) | reference | bit-identical |
 
-Both are the same with 1 and 4 threads. An experimental build with the same check was run offline on a Jetson Orin
-Nano, on two indoor recordings with a Livox Mid-360S (337 s and 267 s, one run each). The mean visual update went from
-15.3 to 10.8 ms and from 16.4 to 13.4 ms; the distance between start and end from 1.6 to 1.3 cm and from 0.7 to 0.8 cm.
-The option has not been tested live. It hardly reduces memory use.
+Both are the same with 1 and 4 threads.
 
 ## Not verified
 
 - The live node with physical sensors.
+- `vio.reject_points_behind_camera` with a 360° Livox LiDAR, the case it is meant for: there is no recording with a
+  reference trajectory yet.
 - A fisheye camera on real data. Only the camera model itself is tested.
 - Jetson in 15 W mode and over long runs.
 - Live playback at double speed was identical in 18 of 20 runs. The other two (`eee01`) lost no messages but
