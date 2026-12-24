@@ -19,6 +19,8 @@ Compared with upstream FAST-LIVO2:
 - Visual features keep the unpadded image and the LiDAR map stores only the fields it reads, which
   roughly halves memory use.
 - LiDAR residual construction no longer takes a lock per point; 4 threads now speed it up.
+- The visual update of a frame runs right after its LiDAR update instead of waiting for the next scan, so it no
+  longer delays the next pose. Trajectories are unchanged.
 - Camera models and image sampling are part of `fast_livo_core`; `rpg_vikit` is no longer needed.
 - Lens distortion is applied when any coefficient is non-zero, not only the first one.
 
