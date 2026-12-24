@@ -202,6 +202,7 @@ def convert_config(
             "raycast_en": _as_bool(vio.get("raycast_en"), False),
             "inverse_composition_en": _as_bool(vio.get("inverse_composition_en"), False),
             "exposure_estimate_en": _as_bool(vio.get("exposure_estimate_en"), True),
+            "reject_points_behind_camera": _as_bool(vio.get("reject_points_behind_camera"), False),
             "inv_expo_cov": _as_float(vio.get("inv_expo_cov"), 0.2),
             "outlier_threshold": _as_float(vio.get("outlier_threshold"), 1000.0),
             "grid_size": _as_int(vio.get("grid_size"), 5),

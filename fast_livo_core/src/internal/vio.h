@@ -10,7 +10,7 @@ This file is subject to the terms and conditions outlined in the 'LICENSE' file,
 which is included as part of this source code package.
 */
 // Modified for FAST_LIVO2_ROS2, December 2026. Based on include/vio.h of FAST-LIVO2 @ 0d2c034:
-// ROS and vikit removed, members initialised, per-instance state.
+// ROS and vikit removed, members initialised, per-instance state, option to reject points behind the camera.
 
 #ifndef VIO_H_
 #define VIO_H_
@@ -102,6 +102,7 @@ public:
   vector<float> patch_buffer;
   bool normal_en, inverse_composition_en, exposure_estimate_en, raycast_en, has_ref_patch_cache;
   bool ncc_en = false, colmap_output_en = false;
+  bool reject_points_behind_camera = false;
 
   int width, height, grid_n_width, grid_n_height, length;
   double image_resize_factor;

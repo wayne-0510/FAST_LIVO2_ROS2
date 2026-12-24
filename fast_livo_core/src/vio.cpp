@@ -10,7 +10,7 @@ This file is subject to the terms and conditions outlined in the 'LICENSE' file,
 which is included as part of this source code package.
 */
 // Modified for FAST_LIVO2_ROS2, December 2026. Based on src/vio.cpp of FAST-LIVO2 @ 0d2c034:
-// ROS and vikit removed, invalid memory reads fixed, reproducible parallel sums.
+// ROS and vikit removed, invalid memory reads fixed, reproducible parallel sums, option to reject points behind the camera.
 
 #include "vio.h"
 #include "../camera_factory.h"
@@ -856,6 +856,8 @@ void VIOManager::generateVisualMapPoints(cv::Mat img, vector<pointWithVar> &pg)
     if (pg[i].normal == V3D(0, 0, 0)) continue;
 
     V3D pt = pg[i].point_w;
+    // world2cam() mirrors points behind the camera into the image.
+    if (reject_points_behind_camera && new_frame_->w2f(pt)[2] <= 0) continue;
     V2D pc(new_frame_->w2c(pt));
 
     if (new_frame_->cam_->isInFrame(pc.cast<int>(), border)) // 20px is the patch size in the matcher
@@ -879,6 +881,8 @@ void VIOManager::generateVisualMapPoints(cv::Mat img, vector<pointWithVar> &pg)
   for (int j = 0; j < visual_submap->add_from_voxel_map.size(); j++)
   {
     V3D pt = visual_submap->add_from_voxel_map[j].point_w;
+    // world2cam() mirrors points behind the camera into the image.
+    if (reject_points_behind_camera && new_frame_->w2f(pt)[2] <= 0) continue;
     V2D pc(new_frame_->w2c(pt));
 
     if (new_frame_->cam_->isInFrame(pc.cast<int>(), border)) // 20px is the patch size in the matcher

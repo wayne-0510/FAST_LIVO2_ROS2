@@ -188,6 +188,7 @@ struct Estimator::Impl
       vio_manager->normal_en = config.vio.normal_en;
       vio_manager->inverse_composition_en = config.vio.inverse_composition_en;
       vio_manager->raycast_en = config.vio.raycast_en;
+      vio_manager->reject_points_behind_camera = config.vio.reject_points_behind_camera;
       vio_manager->exposure_estimate_en = config.vio.exposure_estimate_en;
       vio_manager->colmap_output_en = config.pcd_save.colmap_output_en;
       vio_manager->num_threads_ = config.num_threads;

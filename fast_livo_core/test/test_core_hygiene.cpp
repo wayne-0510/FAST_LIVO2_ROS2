@@ -531,12 +531,8 @@ TEST(CoreHygieneTest, ThreadCountDoesNotChangeResults)
   }
 }
 
-// Drives VIOManager directly (Estimator hides feat_map) and checks which buffer every live Feature keeps.
-void expectFeatureImageBuffers(bool inverse_composition_en)
+void configureVio(VIOManager &vio, const Config &cfg, StatesGroup &state, StatesGroup &state_propagat)
 {
-  const Config cfg = makeSyntheticLivoConfig();
-  StatesGroup state, state_propagat;
-  VIOManager vio;
   vio.grid_size = cfg.vio.grid_size;
   vio.grid_n_height = cfg.vio.grid_n_height;
   vio.patch_size = cfg.vio.patch_size;
@@ -545,18 +541,19 @@ void expectFeatureImageBuffers(bool inverse_composition_en)
   vio.img_point_cov = 100.0;
   vio.outlier_threshold = 1e9;
   vio.normal_en = true;
-  vio.inverse_composition_en = inverse_composition_en;
+  vio.inverse_composition_en = false;
   vio.raycast_en = false;
   vio.exposure_estimate_en = false;
   vio.state = &state;
   vio.state_propagat = &state_propagat;
   vio.setImuToLidarExtrinsic(V3D::Zero(), M3D::Identity());
   vio.setLidarToCameraExtrinsic(M3D::Identity(), V3D::Zero());
-  vio.initCamera(cfg.camera);
-  vio.initializeVIO();
+}
 
+std::vector<pointWithVar> makePlanarPoints(float z)
+{
   std::vector<pointWithVar> pg;
-  const PointCloudPtr cloud = makePlanarCloud();
+  const PointCloudPtr cloud = makePlanarCloud(20, 20, z);
   for (const auto &p : cloud->points)
   {
     pointWithVar pv;
@@ -565,6 +562,21 @@ void expectFeatureImageBuffers(bool inverse_composition_en)
     pv.var = M3D::Identity() * 1e-4;
     pg.push_back(pv);
   }
+  return pg;
+}
+
+// Drives VIOManager directly (Estimator hides feat_map) and checks which buffer every live Feature keeps.
+void expectFeatureImageBuffers(bool inverse_composition_en)
+{
+  const Config cfg = makeSyntheticLivoConfig();
+  StatesGroup state, state_propagat;
+  VIOManager vio;
+  configureVio(vio, cfg, state, state_propagat);
+  vio.inverse_composition_en = inverse_composition_en;
+  vio.initCamera(cfg.camera);
+  vio.initializeVIO();
+
+  std::vector<pointWithVar> pg = makePlanarPoints(3.0f);
   const std::unordered_map<VOXEL_LOCATION, VoxelOctoTree *> plane_map;
 
   const size_t pixels = static_cast<size_t>(cfg.camera.width) * cfg.camera.height;
@@ -622,6 +634,32 @@ TEST(CoreHygieneTest, FeaturesKeepUnpaddedFrameImage) { expectFeatureImageBuffer
 TEST(CoreHygieneTest, FeaturesKeepPaddedImageForInverseComposition)
 {
   expectFeatureImageBuffers(/*inverse_composition_en=*/true);
+}
+
+TEST(CoreHygieneTest, RejectPointsBehindCamera)
+{
+  // Number of visual points after one frame that sees only a plane at depth z.
+  auto count = [](float z, bool reject) {
+    const Config cfg = makeSyntheticLivoConfig();
+    StatesGroup state, state_propagat;
+    VIOManager vio;
+    configureVio(vio, cfg, state, state_propagat);
+    vio.reject_points_behind_camera = reject;
+    vio.initCamera(cfg.camera);
+    vio.initializeVIO();
+
+    std::vector<pointWithVar> pg = makePlanarPoints(z);
+    cv::Mat img = makeTexturedImage();
+    vio.processFrame(img, pg, {}, 0.0);
+    size_t n = 0;
+    for (const auto &voxel : vio.feat_map) { n += voxel.second->voxel_points.size(); }
+    return n;
+  };
+
+  EXPECT_GT(count(-3.0f, false), 0u); // upstream behaviour, the default
+  EXPECT_EQ(count(-3.0f, true), 0u);
+  EXPECT_GT(count(3.0f, false), 0u);
+  EXPECT_EQ(count(3.0f, true), count(3.0f, false));
 }
 
 } // namespace

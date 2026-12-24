@@ -84,6 +84,7 @@ void expectConfigsEqual(const fast_livo::Config &a, const fast_livo::Config &b)
   EXPECT_EQ(a.vio.raycast_en, b.vio.raycast_en);
   EXPECT_EQ(a.vio.inverse_composition_en, b.vio.inverse_composition_en);
   EXPECT_EQ(a.vio.exposure_estimate_en, b.vio.exposure_estimate_en);
+  EXPECT_EQ(a.vio.reject_points_behind_camera, b.vio.reject_points_behind_camera);
   EXPECT_DOUBLE_EQ(a.vio.inv_expo_cov, b.vio.inv_expo_cov);
   EXPECT_DOUBLE_EQ(a.vio.outlier_threshold, b.vio.outlier_threshold);
   EXPECT_EQ(a.vio.grid_size, b.vio.grid_size);
