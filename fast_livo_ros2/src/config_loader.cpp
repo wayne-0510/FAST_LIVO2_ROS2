@@ -314,6 +314,7 @@ void makeDefaultConfigAndAdapter(fast_livo::Config &cfg, Ros2AdapterParams &adap
   cfg.vio.raycast_en = false;
   cfg.vio.inverse_composition_en = false;
   cfg.vio.exposure_estimate_en = true;
+  cfg.vio.reject_points_behind_camera = false;
   cfg.vio.inv_expo_cov = 0.2;
   cfg.vio.outlier_threshold = 1000.0;
   cfg.vio.grid_size = 5;
@@ -470,6 +471,8 @@ void loadConfigFromRos2Yaml(const std::string &base_path,
       readOpt<bool>(vio, "inverse_composition_en", cfg.vio.inverse_composition_en);
   cfg.vio.exposure_estimate_en =
       readOpt<bool>(vio, "exposure_estimate_en", cfg.vio.exposure_estimate_en);
+  cfg.vio.reject_points_behind_camera =
+      readOpt<bool>(vio, "reject_points_behind_camera", cfg.vio.reject_points_behind_camera);
   cfg.vio.inv_expo_cov = readOpt<double>(vio, "inv_expo_cov", cfg.vio.inv_expo_cov);
   cfg.vio.outlier_threshold = readOpt<double>(vio, "outlier_threshold", cfg.vio.outlier_threshold);
   cfg.vio.grid_size = static_cast<int>(readOpt<int64_t>(vio, "grid_size", cfg.vio.grid_size));
@@ -671,6 +674,8 @@ void declareAndLoadConfig(rclcpp::Node &node,
       declareRO<bool>(node, "vio.inverse_composition_en", cfg.vio.inverse_composition_en, ro);
   cfg.vio.exposure_estimate_en =
       declareRO<bool>(node, "vio.exposure_estimate_en", cfg.vio.exposure_estimate_en, ro);
+  cfg.vio.reject_points_behind_camera = declareRO<bool>(
+      node, "vio.reject_points_behind_camera", cfg.vio.reject_points_behind_camera, ro);
   cfg.vio.inv_expo_cov = declareRO<double>(node, "vio.inv_expo_cov", cfg.vio.inv_expo_cov, ro);
   cfg.vio.outlier_threshold =
       declareRO<double>(node, "vio.outlier_threshold", cfg.vio.outlier_threshold, ro);

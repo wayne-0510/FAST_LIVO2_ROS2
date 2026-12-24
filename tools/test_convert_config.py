@@ -98,7 +98,8 @@ class TestConvertConfig(unittest.TestCase):
             self.assertTrue(is_strict_float(params["vio"][k]), f"vio.{k}")
         for k in ("max_iterations", "patch_size", "patch_pyrimid_level", "grid_size", "grid_n_height"):
             self.assertTrue(is_strict_int(params["vio"][k]), f"vio.{k}")
-        for k in ("normal_en", "raycast_en", "inverse_composition_en", "exposure_estimate_en"):
+        for k in ("normal_en", "raycast_en", "inverse_composition_en", "exposure_estimate_en",
+                  "reject_points_behind_camera"):
             self.assertTrue(is_strict_bool(params["vio"][k]), f"vio.{k}")
 
         self.assertTrue(is_strict_bool(params["publish"]["dense_map_en"]))

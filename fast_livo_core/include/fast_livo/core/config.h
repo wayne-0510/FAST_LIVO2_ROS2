@@ -112,6 +112,9 @@ struct VioConfig
   bool raycast_en = false;
   bool inverse_composition_en = false;
   bool exposure_estimate_en = true;
+  // Not in upstream: keep LiDAR points behind the camera out of the visual map. They are never used, but slow
+  // every frame down more and more. Matters for 360 degree LiDARs. Changes the trajectory slightly.
+  bool reject_points_behind_camera = false;
   double inv_expo_cov = 0.1;
   double outlier_threshold = 1000.0;
   int grid_size = 5;

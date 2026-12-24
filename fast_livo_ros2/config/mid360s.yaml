@@ -89,6 +89,7 @@
       raycast_en: false
       inverse_composition_en: false
       exposure_estimate_en: true
+      reject_points_behind_camera: false
       inv_expo_cov: 0.1
       outlier_threshold: 1000.0
       grid_size: 5
